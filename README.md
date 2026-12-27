@@ -86,8 +86,26 @@ In AutoClaw the agent has to be created by hand — the repository cannot do it 
 
 ### OpenClaw
 
+First put the files in place:
+
 ```bash
 git clone https://github.com/sasha-sazonova/author-theodor-en.git ~/.openclaw/workspace-theodor
+```
+
+Then register the agent — either way works.
+
+**Through your main agent.** Tell it: "here is the workspace folder, add the agent to the main config."
+
+```text
+Create a new agent from this workspace folder:
+~/.openclaw/workspace-theodor
+Add it to the main config (openclaw.json), the agent's name is theodor.
+The AGENTS.md, SOUL.md and IDENTITY.md files in the folder are already in place — do not overwrite them.
+```
+
+**Or from the terminal:**
+
+```bash
 openclaw agents add theodor --workspace ~/.openclaw/workspace-theodor
 ```
 
@@ -107,11 +125,7 @@ git checkout -f -B main origin/main
 
 This replaces the placeholders with the framework's files. It leaves yours alone: `USER.md`, drafts in `projects/` and anything not in the repository stay as they were.
 
-Subagents. Theodor calls them without naming a target agent, so normally no extra setup is needed. If subagent calls do fail, allow them in `openclaw.json`:
-
-```json5
-{ agents: { list: [{ id: "theodor", subagents: { allowAgents: ["*"] } }] } }
-```
+Subagents. Theodor calls them without naming a target agent, so normally no extra setup is needed. If subagent calls do fail, ask your main agent to let `theodor` launch subagents in the config.
 
 ---
 
